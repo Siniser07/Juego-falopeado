@@ -1,0 +1,26 @@
+[gd_scene load_steps=5 format=2]
+
+[ext_resource path="res://scenes/Jugador.tscn" type="PackedScene" id=1]
+[ext_resource path="res://scripts/main.gd" type="Script" id=3]
+[ext_resource path="res://scenes/objeto.tscn" type="PackedScene" id=4]
+[ext_resource path="res://scenes/HUD.tscn" type="PackedScene" id=5]
+
+[node name="main" type="Node2D"]
+script = ExtResource( 3 )
+
+[node name="Jugador" parent="." instance=ExtResource( 1 )]
+position = Vector2( 153, 301 )
+
+[node name="HUD" parent="." instance=ExtResource( 5 )]
+
+[node name="Tuberias" type="Node" parent="."]
+
+[node name="objeto" parent="Tuberias" groups=["Tuberias"] instance=ExtResource( 4 )]
+modulate = Color( 0.894118, 0, 0, 1 )
+position = Vector2( 965, 513 )
+velocidad = 15
+
+[connection signal="counter" from="Jugador" to="." method="_on_Jugador_counter"]
+[connection signal="restart_level" from="Jugador" to="." method="_on_Jugador_restart_level"]
+[connection signal="area_exited" from="Tuberias/objeto" to="Jugador" method="_on_objeto_area_exited"]
+[connection signal="body_entered" from="Tuberias/objeto" to="Jugador" method="_on_objeto_body_entered"]

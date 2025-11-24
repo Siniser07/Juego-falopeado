@@ -1,0 +1,40 @@
+[gd_scene load_steps=6 format=2]
+
+[ext_resource path="res://fonts/Impacted.ttf" type="DynamicFontData" id=1]
+[ext_resource path="res://menu inicio.gd" type="Script" id=2]
+[ext_resource path="res://fonts/impact.ttf" type="DynamicFontData" id=3]
+
+[sub_resource type="DynamicFont" id=1]
+size = 71
+font_data = ExtResource( 1 )
+
+[sub_resource type="DynamicFont" id=2]
+size = 369
+font_data = ExtResource( 3 )
+
+[node name="menu inicio" type="Node2D"]
+script = ExtResource( 2 )
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="Button" type="Button" parent="CanvasLayer"]
+margin_left = 350.0
+margin_top = 338.0
+margin_right = 668.0
+margin_bottom = 514.0
+custom_fonts/font = SubResource( 1 )
+text = "START"
+
+[node name="score" type="Label" parent="CanvasLayer"]
+margin_left = 230.0
+margin_top = 101.0
+margin_right = 2036.0
+margin_bottom = 619.0
+rect_scale = Vector2( 0.30581, 0.341724 )
+custom_colors/font_color = Color( 1, 1, 1, 1 )
+custom_colors/font_outline_modulate = Color( 1, 1, 1, 1 )
+custom_fonts/font = SubResource( 2 )
+text = "Flappy Shit"
+align = 1
+
+[connection signal="pressed" from="CanvasLayer/Button" to="." method="_on_Button_pressed"]
